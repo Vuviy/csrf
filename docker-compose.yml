@@ -13,14 +13,14 @@ services:
     volumes:
       - './app:/var/www/html'
       - './docker/nginx/conf.d:/etc/nginx/conf.d'
-  db:
+  db_csrf:
     image: mysql:8.4
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
       - './docker/db/mysql:/var/lib/mysql'
-    container_name: db
+    container_name: db_csrf
 
 
   phpmyadmin:
@@ -28,8 +28,8 @@ services:
     ports:
       - 8000:80
     environment:
-      PMA_HOST: db
+      PMA_HOST: db_csrf
       PMA_USER: root
       PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     depends_on:
-      - db
+      - db_csrf
